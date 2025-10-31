@@ -1,0 +1,62 @@
+@model IEnumerable<EmployeeCRUD.Models.Employee>
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+    <h1 class="mb-0">Employees</h1>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</div>
+
+@* Employee filter form with clear button*@
+<form asp-action="Index" method="get" class="form-inline mb-3 d-flex" id="searchForm">
+    <input type="text" name="searchString" id="searchBox" value="@ViewData["CurrentFilter"]" class="form-control ml-3" placeholder="Search by name" />
+    <button type="button" class="btn btn-secondary ml-2" id="clearBtn">Clear</button>
+    <button type="submit" class="btn btn-primary ml-2">Search</button>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Joining Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @{
+        int index = 1;
+    }
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@index</td>
+            <td>@item.Name</td>
+            <td>@item.Email</td>
+            <td>@item.Department</td>
+            <td>@item.JoinDate.ToString("yyyy-MM-dd")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-secondary btn-sm">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        index++;
+    }
+    </tbody>
+</table>
+
+
+@* Custom operation to delete exist data from searching text box *@
+@section Scripts {
+    <script>
+        document.getElementById("clearBtn").addEventListener("click", function() {
+            var input = document.getElementById("searchBox");
+            input.value = ""; // clear the input
+            document.getElementById("searchForm").submit(); // submit empty search
+        });
+    </script>
+}
